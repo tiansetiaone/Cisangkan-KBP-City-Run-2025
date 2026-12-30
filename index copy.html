@@ -48,7 +48,7 @@
 <body class="bg-image" data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="50">
 <section id="hero" class="hero w-100 h-100 p-3 mx-auto text-center d-flex justify-content-center align-items-center text-white">
 <main>
-  <h6 style="color:#fdfdfd; text-shadow: 0 1px 3px rgba(0,0,0,0.6);   padding: 0.5rem 1.5rem;
+  <h6 style="color:#fdfdfd; text-shadow: 0 1px 3px rgba(0,0,0,0.6); padding: 0.5rem 1.5rem;
   margin: 1rem auto;
   max-width: 500px;
   border-radius: 20px;
@@ -58,8 +58,9 @@
   text-align: center;
   border: 1px solid rgba(255,255,255,0.25);
   box-shadow: 0 8px 30px rgba(0,0,0,0.35);">Kepada Bapak/Ibu/Saudara/i</h6>
-  <h4 style="color:#fff; text-shadow: 0 2px 6px rgba(0,0,0,0.7);   padding: 0.5rem 1.5rem;
-  margin: 1rem auto;
+
+  <h4 style="color:#fff; text-shadow: 0 2px 6px rgba(0,0,0,0.7); padding: 0.5rem 1.5rem;
+  margin: 1rem auto 0.5rem auto;
   max-width: 500px;
   border-radius: 20px;
   background: rgba(0, 0, 0, 0.35);
@@ -68,7 +69,28 @@
   text-align: center;
   border: 1px solid rgba(255,255,255,0.25);
   box-shadow: 0 8px 30px rgba(0,0,0,0.35);"><span id="nama-tamu"></span></h4>
-  <a href="#home" class="btn btn-lg mt-2" onClick="enableScroll()">Lihat Undangan</a>
+
+  <!-- Nama Toko (otomatis dari parameter URL ?toko=) -->
+  <div id="toko-wrapper" style="display:none; margin: 0 auto 1rem auto; max-width: 500px;">
+    <p id="nama-toko" style="
+      color:#fff;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+      padding: 0.4rem 1.2rem;
+      margin: 0;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      font-size: 1.05rem;
+      font-weight: 600;">
+      <i class="bi bi-shop me-1"></i><span id="toko-text"></span>
+    </p>
+  </div>
+
+  <a href="#home" class="btn btn-lg mt-6" onClick="enableScroll()">Lihat Undangan</a>
 </main>
 </section>
 
@@ -520,7 +542,7 @@ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.550173212972!2d1
     disableScroll();
     </script>
 
-  <script>
+<script>
   function getParameterByName(name, url) {
     if (!url) url = window.location.href;
     name = name.replace(/[\[\]]/g, '\\$&');
@@ -533,15 +555,23 @@ src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.550173212972!2d1
 
   var namaTamu = getParameterByName('to');
   var pronounTamu = getParameterByName('p') || '';
+  var namaToko = getParameterByName('toko') || '';   // [TAMBAHAN]
 
   if (namaTamu) {
-    var displayText = pronounTamu;
-    if (namaTamu) {
-      displayText += ' ' + namaTamu;
-    }
+    var displayText = pronounTamu ? `${pronounTamu} ${namaTamu}` : namaTamu;
     document.getElementById('nama-tamu').textContent = displayText;
   }
-  </script>
+
+  // [TAMBAHAN] Tampilkan nama toko kalau parameter ?toko= ada
+  if (namaToko) {
+    var tokoWrapper = document.getElementById('toko-wrapper');
+    var tokoText = document.getElementById('toko-text');
+    if (tokoWrapper && tokoText) {
+      tokoText.textContent = namaToko;
+      tokoWrapper.style.display = 'block';
+    }
+  }
+</script>
 
 <script>
   // Set tanggal acara
